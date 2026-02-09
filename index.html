@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio Wishlist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>자취 위시리스트</h1>
+        <div class="header-stats">
+          <div class="budget-input-container glass-panel">
+            <span class="label">목표 예산</span>
+            <div class="input-wrapper">
+              <span>₩</span>
+              <input type="number" id="target-budget" placeholder="0" />
+            </div>
+          </div>
+          <div class="stat-box glass-panel">
+            <span class="label">총 비용</span>
+            <span class="amount" id="total-amount">₩0</span>
+          </div>
+          <div class="stat-box glass-panel">
+            <span class="label">남은 예산</span>
+            <span class="amount" id="remaining-budget">₩0</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="input-section glass-panel">
+          <form id="item-form">
+            <div class="input-group">
+              <input
+                type="text"
+                id="item-name"
+                placeholder="물품 이름"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <input
+                type="number"
+                id="item-price"
+                placeholder="가격 (₩)"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <select id="item-category">
+                <option value="가구">가구</option>
+                <option value="청소">청소</option>
+                <option value="침실">침실</option>
+                <option value="욕실">욕실</option>
+                <option value="주방">주방</option>
+                <option value="장식">장식</option>
+                <option value="빨래">빨래</option>
+                <option value="전자기기">전자기기</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <button type="submit" class="add-btn">
+              <i class="fa-solid fa-plus"></i> 추가
+            </button>
+          </form>
+        </section>
+
+        <section class="list-section">
+          <div id="wishlist-container">
+            <!-- Categories will be injected here via JS -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3>항목 삭제</h3>
+            <p>정말로 이 항목을 위시리스트에서 삭제하시겠습니까?</p>
+            <div class="modal-actions">
+                <button id="cancel-btn" class="modal-btn cancel">취소</button>
+                <button id="confirm-btn" class="modal-btn confirm">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
